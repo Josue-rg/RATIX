@@ -302,7 +302,7 @@ namespace RATIX
             DWood = Mat("D_Wood", new Color(0.55f, 0.4f, 0.26f), 0f, 0.25f);
             DWoodDark = Mat("D_WoodDark", new Color(0.34f, 0.24f, 0.16f), 0f, 0.2f);
             DConcrete = Mat("D_Concrete", new Color(0.55f, 0.56f, 0.57f), 0f, 0.2f);
-            DConcreteDark = Mat("D_ConcreteDark", new Color(0.34f, 0.35f, 0.36f), 0f, 0.18f);
+            DConcreteDark = Mat("D_ConcreteDark", new Color(0.5f, 0.51f, 0.52f), 0f, 0.18f);
             DClothCream = Mat("D_ClothCream", new Color(0.82f, 0.76f, 0.62f), 0f, 0.1f);
             DClothRed = Mat("D_ClothRed", new Color(0.58f, 0.18f, 0.15f), 0f, 0.1f);
             DClothBlue = Mat("D_ClothBlue", new Color(0.2f, 0.3f, 0.42f), 0f, 0.1f);
@@ -311,8 +311,8 @@ namespace RATIX
             DLeaf = Mat("D_Leaf", new Color(0.2f, 0.32f, 0.16f), 0f, 0.15f);
             DHazard = Mat("D_Hazard", Color.white, 0.2f, 0.45f);
             DLine = Mat("D_Line", new Color(0.78f, 0.59f, 0.19f), 0f, 0.3f);
-            DOil = Mat("D_Oil", new Color(0.08f, 0.09f, 0.1f), 0f, 0.78f);
-            DPuddle = Mat("D_Puddle", new Color(0.14f, 0.18f, 0.22f), 0.1f, 0.92f);
+            DOil = Transparent("D_Oil", new Color(0.05f, 0.05f, 0.06f, 0.62f));
+            DPuddle = Transparent("D_Puddle", new Color(0.2f, 0.25f, 0.3f, 0.45f));
 
             DLampWarm = Emissive("D_LampWarm", new Color(1f, 0.74f, 0.44f), 3.5f);
             DLampCold = Emissive("D_LampCold", new Color(0.74f, 0.86f, 1f), 3.5f);
@@ -334,6 +334,36 @@ namespace RATIX
             material.EnableKeyword("_EMISSION");
             material.SetColor("_EmissionColor", color * intensity);
             material.globalIlluminationFlags = MaterialGlobalIlluminationFlags.RealtimeEmissive;
+            EditorUtility.SetDirty(material);
+            return material;
+        }
+
+        /// <summary>Material transparente para manchas y charcos (no parecen discos).</summary>
+        private static Material Transparent(string name, Color color)
+        {
+            string path = DetailMaterials + "/" + name + ".mat";
+            var material = AssetDatabase.LoadAssetAtPath<Material>(path);
+            var shader = Shader.Find("Universal Render Pipeline/Unlit");
+
+            if (material == null)
+            {
+                material = new Material(shader);
+                AssetDatabase.CreateAsset(material, path);
+            }
+            else if (material.shader != shader)
+            {
+                material.shader = shader;
+            }
+
+            material.SetColor("_BaseColor", color);
+            material.SetFloat("_Surface", 1f);
+            material.SetFloat("_Blend", 0f);
+            material.SetFloat("_SrcBlend", (float)BlendMode.SrcAlpha);
+            material.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            material.SetFloat("_ZWrite", 0f);
+            material.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            material.renderQueue = (int)RenderQueue.Transparent;
+            material.enableInstancing = true;
             EditorUtility.SetDirty(material);
             return material;
         }
@@ -511,16 +541,27 @@ namespace RATIX
 
         private static void Pot(Transform t)
         {
-            RATIXMapKit.Sphere(t, "Body", new Vector3(0f, 0.26f, 0f), new Vector3(0.55f, 0.52f, 0.55f), DClay);
-            Cyl(t, "Neck", new Vector3(0f, 0.55f, 0f), 0.16f, 0.16f, DClay, false);
-            Cyl(t, "Rim", new Vector3(0f, 0.63f, 0f), 0.2f, 0.04f, DClay, false);
+            RATIXMapKit.Sphere(t, "Body", new Vector3(0f, 0.34f, 0f), new Vector3(0.55f, 0.7f, 0.55f), DClay);
+            Cyl(t, "Neck", new Vector3(0f, 0.72f, 0f), 0.14f, 0.16f, DClay, false);
+            Cyl(t, "Rim", new Vector3(0f, 0.82f, 0f), 0.19f, 0.04f, DClay, false);
         }
 
         private static void Sack(Transform t)
         {
-            RATIXMapKit.Sphere(t, "Body", new Vector3(0f, 0.3f, 0f), new Vector3(0.62f, 0.62f, 0.62f), DClothCream);
-            Cyl(t, "Tie", new Vector3(0f, 0.62f, 0f), 0.1f, 0.1f, DDark, false);
-            Box(t, "Fold", new Vector3(0f, 0.68f, 0f), new Vector3(0.3f, 0.08f, 0.3f), DClothCream, false);
+            Capsule(t, "Body", new Vector3(0f, 0.55f, 0f), new Vector3(0.9f, 0.55f, 0.9f), DClothCream);
+            Cyl(t, "Tie", new Vector3(0f, 1.08f, 0f), 0.16f, 0.12f, DDark, false);
+            Box(t, "Fold", new Vector3(0f, 1.16f, 0f), new Vector3(0.5f, 0.1f, 0.5f), DClothCream, false);
+        }
+
+        private static GameObject Capsule(Transform parent, string name, Vector3 position, Vector3 size, Material material)
+        {
+            var go = GameObject.CreatePrimitive(PrimitiveType.Capsule);
+            go.name = name;
+            go.transform.SetParent(parent, false);
+            go.transform.localPosition = position;
+            go.transform.localScale = size;
+            go.GetComponent<MeshRenderer>().sharedMaterial = material;
+            return go;
         }
 
         private static void Bench(Transform t)
@@ -651,20 +692,20 @@ namespace RATIX
             float face = 0.78f;
 
             // Tuberías a lo largo de las cuatro paredes.
-            PipeRun(structure, "PipeN", new Vector3(0f, 2.5f, hz - face), hx * 2f - 2f, true, 0.14f);
-            PipeRun(structure, "PipeS", new Vector3(0f, 2.5f, -hz + face), hx * 2f - 2f, true, 0.14f);
-            PipeRun(structure, "PipeE", new Vector3(hx - face, 2.5f, 0f), hz * 2f - 2f, false, 0.14f);
-            PipeRun(structure, "PipeW", new Vector3(-hx + face, 2.5f, 0f), hz * 2f - 2f, false, 0.14f);
+            PipeRun(structure, "PipeN", new Vector3(0f, 2.5f, hz - face), hx * 2f - 2f, true, 0.14f, null, new Vector3(0f, 0f, 0.3f));
+            PipeRun(structure, "PipeS", new Vector3(0f, 2.5f, -hz + face), hx * 2f - 2f, true, 0.14f, null, new Vector3(0f, 0f, -0.3f));
+            PipeRun(structure, "PipeE", new Vector3(hx - face, 2.5f, 0f), hz * 2f - 2f, false, 0.14f, null, new Vector3(0.3f, 0f, 0f));
+            PipeRun(structure, "PipeW", new Vector3(-hx + face, 2.5f, 0f), hz * 2f - 2f, false, 0.14f, null, new Vector3(-0.3f, 0f, 0f));
 
-            PipeRun(structure, "ConduitN", new Vector3(0f, 0.55f, hz - face), hx * 2f - 2f, true, 0.055f);
-            PipeRun(structure, "ConduitS", new Vector3(0f, 0.55f, -hz + face), hx * 2f - 2f, true, 0.055f);
-            PipeRun(structure, "ConduitE", new Vector3(hx - face, 0.55f, 0f), hz * 2f - 2f, false, 0.055f);
-            PipeRun(structure, "ConduitW", new Vector3(-hx + face, 0.55f, 0f), hz * 2f - 2f, false, 0.055f);
+            PipeRun(structure, "ConduitN", new Vector3(0f, 0.55f, hz - face), hx * 2f - 2f, true, 0.055f, null, new Vector3(0f, 0f, 0.3f));
+            PipeRun(structure, "ConduitS", new Vector3(0f, 0.55f, -hz + face), hx * 2f - 2f, true, 0.055f, null, new Vector3(0f, 0f, -0.3f));
+            PipeRun(structure, "ConduitE", new Vector3(hx - face, 0.55f, 0f), hz * 2f - 2f, false, 0.055f, null, new Vector3(0.3f, 0f, 0f));
+            PipeRun(structure, "ConduitW", new Vector3(-hx + face, 0.55f, 0f), hz * 2f - 2f, false, 0.055f, null, new Vector3(-0.3f, 0f, 0f));
 
-            PipeRun(high, "SteamN", new Vector3(0f, 3.35f, hz - face + 0.08f), hx * 2f - 2f, true, 0.09f, DRust);
-            PipeRun(high, "SteamS", new Vector3(0f, 3.35f, -hz + face - 0.08f), hx * 2f - 2f, true, 0.09f, DRust);
-            PipeRun(high, "SteamE", new Vector3(hx - face + 0.08f, 3.35f, 0f), hz * 2f - 2f, false, 0.09f, DRust);
-            PipeRun(high, "SteamW", new Vector3(-hx + face - 0.08f, 3.35f, 0f), hz * 2f - 2f, false, 0.09f, DRust);
+            PipeRun(high, "SteamN", new Vector3(0f, 3.35f, hz - face + 0.08f), hx * 2f - 2f, true, 0.09f, DRust, new Vector3(0f, 0f, 0.3f));
+            PipeRun(high, "SteamS", new Vector3(0f, 3.35f, -hz + face - 0.08f), hx * 2f - 2f, true, 0.09f, DRust, new Vector3(0f, 0f, -0.3f));
+            PipeRun(high, "SteamE", new Vector3(hx - face + 0.08f, 3.35f, 0f), hz * 2f - 2f, false, 0.09f, DRust, new Vector3(0.3f, 0f, 0f));
+            PipeRun(high, "SteamW", new Vector3(-hx + face - 0.08f, 3.35f, 0f), hz * 2f - 2f, false, 0.09f, DRust, new Vector3(-0.3f, 0f, 0f));
 
             // Bandeja de cables cerca del techo.
             float trayY = Mathf.Max(2f, top - 1.4f);
@@ -698,27 +739,29 @@ namespace RATIX
                 Instance(high, PVent, new Vector3(-hx + 0.56f, 3.9f, z), 90f, "VentW");
             }
 
-            // Aparatos de aire en las paredes.
+            // Aparatos de aire apoyados en el suelo, contra la pared.
             for (float x = -hx + 11f; x <= hx - 11f; x += 22f)
             {
-                Instance(high, PACUnit, new Vector3(x, 3.2f, hz - 1.05f), 180f, "ACN");
-                Instance(high, PACUnit, new Vector3(x, 3.2f, -hz + 1.05f), 0f, "ACS");
+                Instance(structure, PACUnit, new Vector3(x, 0f, hz - 0.95f), 180f, "ACN");
+                Instance(structure, PACUnit, new Vector3(x, 0f, -hz + 0.95f), 0f, "ACS");
             }
         }
 
         private static void BuildKasbahRuns(Transform structure, Transform high, float hx, float hz, float top)
         {
             // Vigas de madera que asoman del muro (arquitectura de tierra).
+            // A media altura: si van cerca del borde superior parecen flotar.
+            float beamY = Mathf.Min(top - 1.1f, 4.8f);
             for (float x = -hx + 3f; x <= hx - 3f; x += 2.6f)
             {
-                Cyl(structure, "VigaN", new Vector3(x, top - 1.1f, hz - 0.85f), 0.07f, 0.75f, DWoodDark, false, Quaternion.Euler(90f, 0f, 0f));
-                Cyl(structure, "VigaS", new Vector3(x, top - 1.1f, -hz + 0.85f), 0.07f, 0.75f, DWoodDark, false, Quaternion.Euler(90f, 0f, 0f));
+                Cyl(structure, "VigaN", new Vector3(x, beamY, hz - 0.85f), 0.07f, 0.75f, DWoodDark, false, Quaternion.Euler(90f, 0f, 0f));
+                Cyl(structure, "VigaS", new Vector3(x, beamY, -hz + 0.85f), 0.07f, 0.75f, DWoodDark, false, Quaternion.Euler(90f, 0f, 0f));
             }
 
             for (float z = -hz + 3f; z <= hz - 3f; z += 2.6f)
             {
-                Cyl(structure, "VigaE", new Vector3(hx - 0.85f, top - 1.1f, z), 0.07f, 0.75f, DWoodDark, false, Quaternion.Euler(0f, 0f, 90f));
-                Cyl(structure, "VigaW", new Vector3(-hx + 0.85f, top - 1.1f, z), 0.07f, 0.75f, DWoodDark, false, Quaternion.Euler(0f, 0f, 90f));
+                Cyl(structure, "VigaE", new Vector3(hx - 0.85f, beamY, z), 0.07f, 0.75f, DWoodDark, false, Quaternion.Euler(0f, 0f, 90f));
+                Cyl(structure, "VigaW", new Vector3(-hx + 0.85f, beamY, z), 0.07f, 0.75f, DWoodDark, false, Quaternion.Euler(0f, 0f, 90f));
             }
 
             // Toldos de tela sobre el muro.
@@ -745,45 +788,72 @@ namespace RATIX
         }
 
         private static void PipeRun(Transform parent, string name, Vector3 position, float length, bool alongX,
-            float radius, Material material = null)
+            float radius, Material material = null, Vector3 wallOffset = default)
         {
             material = material != null ? material : DRust;
             var rotation = alongX ? Quaternion.Euler(0f, 0f, 90f) : Quaternion.Euler(90f, 0f, 0f);
 
             Cyl(parent, name, position, radius, length, material, false, rotation);
 
+            bool toWall = wallOffset.sqrMagnitude > 0.0001f;
             float step = 4.5f;
             int count = Mathf.FloorToInt(length / step);
             for (int i = 0; i <= count; i++)
             {
                 float offset = -length * 0.5f + i * step;
                 var bracketPos = position + (alongX ? new Vector3(offset, 0f, 0f) : new Vector3(0f, 0f, offset));
-                Box(parent, name + "_Bracket" + i, bracketPos, alongX
-                    ? new Vector3(0.1f, radius * 2f + 0.1f, 0.28f)
-                    : new Vector3(0.28f, radius * 2f + 0.1f, 0.1f), DDark, false);
+
+                if (!toWall)
+                {
+                    Box(parent, name + "_Bracket" + i, bracketPos, alongX
+                        ? new Vector3(0.1f, radius * 2f + 0.1f, 0.28f)
+                        : new Vector3(0.28f, radius * 2f + 0.1f, 0.1f), DDark, false);
+                    continue;
+                }
+
+                var center = bracketPos + wallOffset * 0.5f;
+                var size = new Vector3(0.1f, radius * 2f + 0.12f, Mathf.Abs(wallOffset.z) + 0.06f);
+                if (!alongX) size = new Vector3(Mathf.Abs(wallOffset.x) + 0.06f, radius * 2f + 0.12f, 0.1f);
+                Box(parent, name + "_Bracket" + i, center, size, DDark, false);
             }
         }
 
         private static void BuildWallLamps(Transform structure, MapTheme theme, float hx, float hz, float top)
         {
-            float y = Mathf.Min(5.2f, top - 1.8f);
-            if (theme == MapTheme.Metro9) y = Mathf.Min(6.2f, top - 2f);
+            float y = Mathf.Min(4.6f, top - 2.2f);
+            if (theme == MapTheme.Metro9) y = Mathf.Min(5f, top - 3f);
 
             for (float x = -hx + 8f; x <= hx - 8f; x += 14f)
             {
-                Instance(structure, theme == MapTheme.Kasbah ? PLantern : PLamp,
-                    new Vector3(x, y, hz - 1.1f), 0f, "LampN");
-                Instance(structure, theme == MapTheme.Kasbah ? PLantern : PLamp,
-                    new Vector3(x, y, -hz + 1.1f), 0f, "LampS");
+                WallLamp(structure, theme, new Vector3(x, y, hz - 0.52f), 180f, "LampN");
+                WallLamp(structure, theme, new Vector3(x, y, -hz + 0.52f), 0f, "LampS");
             }
 
             for (float z = -hz + 8f; z <= hz - 8f; z += 14f)
             {
-                Instance(structure, theme == MapTheme.Kasbah ? PLantern : PLamp,
-                    new Vector3(hx - 1.1f, y, z), 0f, "LampE");
-                Instance(structure, theme == MapTheme.Kasbah ? PLantern : PLamp,
-                    new Vector3(-hx + 1.1f, y, z), 0f, "LampW");
+                WallLamp(structure, theme, new Vector3(hx - 0.52f, y, z), 270f, "LampE");
+                WallLamp(structure, theme, new Vector3(-hx + 0.52f, y, z), 90f, "LampW");
             }
+        }
+
+        /// <summary>
+        /// Lámpara de pared: aplique industrial o farol de Kasbah con su viga.
+        /// Nunca cuelga de un cable si no hay techo (eso parecía un objeto flotante).
+        /// </summary>
+        private static void WallLamp(Transform parent, MapTheme theme, Vector3 position, float yaw, string name)
+        {
+            if (theme == MapTheme.Kasbah)
+            {
+                var rotation = Quaternion.Euler(0f, yaw, 0f);
+                Box(parent, name + "_Bracket", position + rotation * new Vector3(0f, 0.78f, 0.24f),
+                    new Vector3(0.7f, 0.08f, 0.6f), DWoodDark, false, rotation);
+                Cyl(parent, name + "_Chain", position + rotation * new Vector3(0f, 0.62f, 0.42f),
+                    0.013f, 0.35f, DDark, false);
+                Instance(parent, PLantern, position + rotation * new Vector3(0f, 0.1f, 0.42f), yaw, name);
+                return;
+            }
+
+            Instance(parent, PWallLamp, position, yaw, name);
         }
 
         // ------------------------------------------------------------------
@@ -861,8 +931,9 @@ namespace RATIX
 
                         if (lamps < 8 && length > 9f && (theme == MapTheme.Foundry || theme == MapTheme.Metro9))
                         {
-                            var lampPos = face + normal * 0.55f + Vector3.up * Mathf.Min(4.6f, b.max.y - 1.2f);
-                            Instance(structure, PLamp, lampPos, 0f, "WallBuildingLamp");
+                            var lampYaw = alongX ? (side > 0 ? 0f : 180f) : (side > 0 ? 90f : 270f);
+                            var lampPos = face + normal * 0.02f + Vector3.up * Mathf.Min(4.4f, b.max.y - 1f);
+                            Instance(structure, PWallLamp, lampPos, lampYaw, "WallBuildingLamp");
                             lamps++;
                         }
                     }
@@ -896,12 +967,20 @@ namespace RATIX
             for (float x = -hx * 0.55f; x <= hx * 0.55f; x += 1.8f)
                 Box(structure, "Dash", new Vector3(x, y, 0f), new Vector3(0.85f, 0.012f, 0.1f), DLine, false);
 
-            for (int i = 0; i < 10; i++)
+            for (int i = 0; i < 6; i++)
             {
                 float x = Mathf.Lerp(-hx * 0.62f, hx * 0.62f, Hash(i, 1.7f, 41));
                 float z = Mathf.Lerp(-hz * 0.62f, hz * 0.62f, Hash(i, 3.1f, 43));
-                float radius = Mathf.Lerp(0.8f, 2.6f, Hash(i, 5.3f, 47));
-                Cyl(high, "Stain", new Vector3(x, 0.012f, z), radius, 0.012f, DOil, false);
+                float radius = Mathf.Lerp(0.9f, 2.4f, Hash(i, 5.3f, 47));
+
+                // Varios discos solapados: la mancha deja de ser un círculo perfecto.
+                for (int b = 0; b < 3; b++)
+                {
+                    float ox = (Hash(i, b + 2.3f, 48) - 0.5f) * radius * 0.8f;
+                    float oz = (Hash(i, b + 4.7f, 49) - 0.5f) * radius * 0.8f;
+                    float r = radius * Mathf.Lerp(0.55f, 0.95f, Hash(i, b + 6.1f, 50));
+                    Cyl(high, "Stain", new Vector3(x + ox, 0.006f, z + oz), r, 0.008f, DOil, false);
+                }
             }
 
             if (theme == MapTheme.Foundry || theme == MapTheme.Pier7)
@@ -911,7 +990,10 @@ namespace RATIX
                     float x = Mathf.Lerp(-hx * 0.5f, hx * 0.5f, Hash(i, 7.7f, 53));
                     float z = Mathf.Lerp(-hz * 0.5f, hz * 0.5f, Hash(i, 9.1f, 59));
                     float radius = Mathf.Lerp(0.7f, 1.8f, Hash(i, 11.3f, 61));
-                    Cyl(high, "Puddle", new Vector3(x, 0.016f, z), radius, 0.012f, DPuddle, false);
+
+                    Cyl(high, "PuddleA", new Vector3(x, 0.008f, z), radius, 0.008f, DPuddle, false);
+                    Cyl(high, "PuddleB", new Vector3(x + radius * 0.5f, 0.008f, z + radius * 0.3f),
+                        radius * 0.6f, 0.008f, DPuddle, false);
                 }
             }
         }
@@ -950,7 +1032,8 @@ namespace RATIX
                     else if (theme == MapTheme.Metro9)
                     {
                         PlaceIfFree(structure, PBench, pos, side > 0 ? 270f : 90f, new Vector3(1f, 1f, 1f));
-                        PlaceIfFree(high, PExitSign, pos + new Vector3(-side * 1.1f, 2.6f, 0f), side > 0 ? 270f : 90f, Vector3.one);
+                        Instance(high, PExitSign, new Vector3(side * (hx - 0.62f), 2.6f, pos.z),
+                            side > 0 ? 270f : 90f, "ExitSign");
                     }
                     else if (theme == MapTheme.Pier7)
                     {

@@ -457,6 +457,7 @@ por defecto: hay que reaplicar estos colores después.
 
 - [Localización / idiomas](Localizacion.md) — obligatorio para todo texto nuevo
 - [Gráficos y rendimiento](Graficos.md) — niveles de calidad y menú de pausa
+- [Desarrollo de mapas](Mapas-Desarrollo.md) — guía para crear y modificar mapas
 - [Mapas](Mapas.md) — estructura de carpetas de mapas y mapa Foundry
 - [Modo Zombi](Modo-Zombi.md)
 - [Modo Shooter](Modo-Shooter.md)

@@ -4,22 +4,21 @@ using UnityEngine.InputSystem;
 namespace RATIX
 {
     /// <summary>
-    /// Controlador en primera persona para probar los mapas (mover, mirar, saltar,
-    /// agacharse y esprintar). La lógica vive aquí; velocidades, salto, cámara y
-    /// cursor se ajustan en el Inspector. Usa el mapa "Player" de
-    /// <c>InputSystem_Actions</c>.
+    /// Controlador en primera persona para probar los mapas (mover, mirar, saltar
+    /// y agacharse). No hay sprint: la velocidad de pie es única y agacharse la
+    /// reduce. La lógica vive aquí; velocidades, salto, cámara y cursor se ajustan
+    /// en el Inspector. Usa el mapa "Player" de <c>InputSystem_Actions</c>.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public class FirstPersonController : MonoBehaviour
     {
         [Header("Referencias")]
         [SerializeField] private Camera viewCamera;
-        [Tooltip("InputSystem_Actions: se usan Move, Look, Jump, Sprint y Crouch del mapa 'Player'.")]
+        [Tooltip("InputSystem_Actions: se usan Move, Look, Jump y Crouch del mapa 'Player'.")]
         [SerializeField] private InputActionAsset inputActions;
 
         [Header("Movimiento")]
         [SerializeField, Min(0f)] private float walkSpeed = 5.5f;
-        [SerializeField, Min(0f)] private float sprintSpeed = 8.5f;
         [SerializeField, Min(0f)] private float crouchSpeed = 2.4f;
         [Tooltip("Aceleración en m/s² hacia la velocidad objetivo.")]
         [SerializeField, Min(0.1f)] private float acceleration = 18f;
@@ -52,7 +51,6 @@ namespace RATIX
         private InputAction moveAction;
         private InputAction lookAction;
         private InputAction jumpAction;
-        private InputAction sprintAction;
         private InputAction crouchAction;
 
         private Vector2 moveInput;
@@ -79,7 +77,6 @@ namespace RATIX
                     moveAction = map.FindAction("Move", false);
                     lookAction = map.FindAction("Look", false);
                     jumpAction = map.FindAction("Jump", false);
-                    sprintAction = map.FindAction("Sprint", false);
                     crouchAction = map.FindAction("Crouch", false);
                 }
             }
@@ -169,8 +166,7 @@ namespace RATIX
 
             if (crouchAction != null && crouchAction.WasPressedThisFrame()) crouching = !crouching;
 
-            bool sprinting = !crouching && sprintAction != null && sprintAction.IsPressed() && moveInput.y > 0.1f;
-            float speed = crouching ? crouchSpeed : sprinting ? sprintSpeed : walkSpeed;
+            float speed = crouching ? crouchSpeed : walkSpeed;
 
             Vector3 wish = transform.right * moveInput.x + transform.forward * moveInput.y;
             if (wish.sqrMagnitude > 1f) wish.Normalize();

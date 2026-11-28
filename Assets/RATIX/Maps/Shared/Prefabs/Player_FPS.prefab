@@ -527,7 +527,6 @@ MonoBehaviour:
   viewCamera: {fileID: 2099592965177213736}
   inputActions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   walkSpeed: 5.5
-  sprintSpeed: 8.5
   crouchSpeed: 2.4
   acceleration: 18
   airControl: 0.3

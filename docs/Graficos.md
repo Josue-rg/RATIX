@@ -113,6 +113,9 @@ botones funcionen con el Input System nuevo.
 | `Editor/RATIXMapDetail.cs` | Pase de remaster: materiales, detalle, luz, postprocesado y menú de pausa |
 | `Editor/RATIXShooterRemasterQueue.cs` | Cola que remasteriza y hornea los 4 mapas Shooter seguidos |
 
+El proceso completo, convenciones y trampas está en
+[`Mapas-Desarrollo.md`](Mapas-Desarrollo.md).
+
 > Los componentes del `VolumeProfile` se guardan como **sub-assets** del `.asset`
 > (`RATIXMapKit.EnsureProfileComponent`). Si se crean solo con `profile.Add<T>()`
 > quedan en memoria y el postprocesado se pierde al recargar la escena.
@@ -138,6 +141,7 @@ Menú **`RATIX ▸ Mapas`**:
 | **Menú de pausa (escena abierta)** | Solo crea la interfaz de pausa |
 | **Remaster mapas Shooter (los 4)** | Recorre Foundry, Kasbah, Muelle 7 y Metro Línea 9 y aplica el pase |
 | **Remaster + hornear mapas Shooter (los 4)** | Hace el pase completo y hornea la luz de cada mapa, uno detrás de otro |
+| **Regenerar texturas y materiales** | Rehace los 12 juegos de texturas y reaplica los materiales de los 4 mapas |
 
 ### 5.1 Materiales
 

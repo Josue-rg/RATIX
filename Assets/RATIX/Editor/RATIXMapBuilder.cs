@@ -385,7 +385,7 @@ namespace RATIX
             var t = root.transform;
 
             Box(t, "Base", new Vector3(0f, 0.15f, 0f), new Vector3(0.95f, 0.3f, 0.95f), MConcrete);
-            Cylinder(t, "Shaft", new Vector3(0f, 1.85f, 0f), 0.35f, 3.4f, MWall);
+            Box(t, "Shaft", new Vector3(0f, 1.85f, 0f), new Vector3(0.55f, 3.4f, 0.55f), MWall);
             Box(t, "Cap", new Vector3(0f, 3.65f, 0f), new Vector3(0.9f, 0.2f, 0.9f), MConcrete);
 
             return SavePrefab("Prop_Pillar", root);

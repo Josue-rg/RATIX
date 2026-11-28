@@ -2,6 +2,10 @@
 
 > **Estado:** ocho mapas jugables de prueba.
 >
+> Antes de tocar geometría, materiales o luz, lee
+> [`Mapas-Desarrollo.md`](Mapas-Desarrollo.md): es la guía de cómo se construye
+> y se remasteriza un mapa.
+>
 > | Modo | Mapa | Escena |
 > |---|---|---|
 > | Shooter | **Foundry** · arena industrial | `Maps/Foundry/ShooterMap_01.unity` |
@@ -147,9 +151,9 @@ Ruinas **96 × 80 m**, 12 jugadores, con niebla densa.
 |---|---|
 | `WASD` | Mover |
 | `Ratón` | Mirar |
-| `Shift` | Esprintar |
+| `Shift` | Agacharse (alterna) |
 | `Espacio` | Saltar |
-| `C` | Agacharse |
+| `C` | Sin acción |
 | `Clic` | Disparar |
 | `Esc` | Menú de pausa: continuar, calidad gráfica o **salir al lobby** |
 

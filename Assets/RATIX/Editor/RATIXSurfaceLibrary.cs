@@ -142,18 +142,18 @@ namespace RATIX
         {
             switch (kind)
             {
-                case Kind.Metal: return new Recipe { bumpScale = 0.55f, metallic = 0.85f, smoothness = 0.45f, tiling = new Vector2(4f, 4f) };
-                case Kind.Panel: return new Recipe { bumpScale = 0.5f, metallic = 0.15f, smoothness = 0.3f, tiling = new Vector2(3f, 2f) };
-                case Kind.Rust: return new Recipe { bumpScale = 0.75f, metallic = 0.35f, smoothness = 0.2f, tiling = new Vector2(3f, 3f) };
-                case Kind.Wood: return new Recipe { bumpScale = 0.6f, metallic = 0f, smoothness = 0.22f, tiling = new Vector2(2f, 2f) };
-                case Kind.Tile: return new Recipe { bumpScale = 0.45f, metallic = 0f, smoothness = 0.55f, tiling = new Vector2(4f, 4f) };
-                case Kind.Asphalt: return new Recipe { bumpScale = 0.7f, metallic = 0f, smoothness = 0.18f, tiling = new Vector2(10f, 10f) };
-                case Kind.Sand: return new Recipe { bumpScale = 0.35f, metallic = 0f, smoothness = 0.12f, tiling = new Vector2(12f, 12f) };
-                case Kind.Stone: return new Recipe { bumpScale = 0.8f, metallic = 0f, smoothness = 0.2f, tiling = new Vector2(3f, 3f) };
-                case Kind.Corrugated: return new Recipe { bumpScale = 1.1f, metallic = 0.7f, smoothness = 0.38f, tiling = new Vector2(2f, 1f) };
-                case Kind.Cloth: return new Recipe { bumpScale = 0.4f, metallic = 0f, smoothness = 0.1f, tiling = new Vector2(2f, 2f) };
-                case Kind.Hazard: return new Recipe { bumpScale = 0.3f, metallic = 0.2f, smoothness = 0.45f, tiling = new Vector2(2f, 2f) };
-                default: return new Recipe { bumpScale = 0.5f, metallic = 0f, smoothness = 0.2f, tiling = new Vector2(8f, 8f) };
+                case Kind.Metal: return new Recipe { bumpScale = 0.45f, metallic = 0.85f, smoothness = 0.45f, tiling = new Vector2(4f, 4f) };
+                case Kind.Panel: return new Recipe { bumpScale = 0.35f, metallic = 0.15f, smoothness = 0.3f, tiling = new Vector2(3f, 2f) };
+                case Kind.Rust: return new Recipe { bumpScale = 0.55f, metallic = 0.35f, smoothness = 0.2f, tiling = new Vector2(3f, 3f) };
+                case Kind.Wood: return new Recipe { bumpScale = 0.4f, metallic = 0f, smoothness = 0.22f, tiling = new Vector2(2f, 2f) };
+                case Kind.Tile: return new Recipe { bumpScale = 0.18f, metallic = 0f, smoothness = 0.55f, tiling = new Vector2(4f, 4f) };
+                case Kind.Asphalt: return new Recipe { bumpScale = 0.5f, metallic = 0f, smoothness = 0.18f, tiling = new Vector2(10f, 10f) };
+                case Kind.Sand: return new Recipe { bumpScale = 0.25f, metallic = 0f, smoothness = 0.12f, tiling = new Vector2(12f, 12f) };
+                case Kind.Stone: return new Recipe { bumpScale = 0.3f, metallic = 0f, smoothness = 0.2f, tiling = new Vector2(3f, 3f) };
+                case Kind.Corrugated: return new Recipe { bumpScale = 0.25f, metallic = 0.7f, smoothness = 0.38f, tiling = new Vector2(2f, 1f) };
+                case Kind.Cloth: return new Recipe { bumpScale = 0.25f, metallic = 0f, smoothness = 0.1f, tiling = new Vector2(2f, 2f) };
+                case Kind.Hazard: return new Recipe { bumpScale = 0.2f, metallic = 0.2f, smoothness = 0.45f, tiling = new Vector2(2f, 2f) };
+                default: return new Recipe { bumpScale = 0.4f, metallic = 0f, smoothness = 0.2f, tiling = new Vector2(8f, 8f) };
             }
         }
 
@@ -168,9 +168,9 @@ namespace RATIX
 
             RATIXMapKit.EnsurePath(TextureFolder);
 
-            string albedoPath = TextureFolder + "/T_" + kind + "_A.png";
-            string normalPath = TextureFolder + "/T_" + kind + "_N.png";
-            string maskPath = TextureFolder + "/T_" + kind + "_M.png";
+            string albedoPath = AlbedoPath(kind);
+            string normalPath = NormalPath(kind);
+            string maskPath = MaskPath(kind);
 
             if (!File.Exists(Path.GetFullPath(albedoPath)) ||
                 !File.Exists(Path.GetFullPath(normalPath)) ||
@@ -181,6 +181,53 @@ namespace RATIX
 
             return albedoPath;
         }
+
+        private static string AlbedoPath(Kind kind) => TextureFolder + "/T_" + kind + "_A.png";
+        private static string NormalPath(Kind kind) => TextureFolder + "/T_" + kind + "_N.png";
+        private static string MaskPath(Kind kind) => TextureFolder + "/T_" + kind + "_M.png";
+
+        /// <summary>Rehace todos los juegos de texturas conservando rutas y GUIDs.</summary>
+        public static void RegenerateAll()
+        {
+            RATIXMapKit.EnsurePath(TextureFolder);
+
+            foreach (Kind kind in System.Enum.GetValues(typeof(Kind)))
+            {
+                if (kind == Kind.None) continue;
+                BuildSet(kind, AlbedoPath(kind), NormalPath(kind), MaskPath(kind));
+            }
+
+            AssetDatabase.SaveAssets();
+        }
+
+        [MenuItem("RATIX/Mapas/Regenerar texturas y materiales", false, 916)]
+        public static void RegenerateMenu()
+        {
+            RegenerateAll();
+
+            string[] folders =
+            {
+                "Assets/RATIX/Maps/Foundry/Art/Materials",
+                "Assets/RATIX/Maps/Kasbah/Art/Materials",
+                "Assets/RATIX/Maps/Pier7/Art/Materials",
+                "Assets/RATIX/Maps/Metro9/Art/Materials",
+                "Assets/RATIX/Maps/Shared/Materials/Detail"
+            };
+
+            int count = 0;
+            foreach (var folder in folders)
+            {
+                foreach (var guid in AssetDatabase.FindAssets("t:Material", new[] { folder }))
+                {
+                    var material = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
+                    if (material != null && Upgrade(material)) count++;
+                }
+            }
+
+            AssetDatabase.SaveAssets();
+            Debug.Log("[RATIX] Texturas regeneradas y " + count + " materiales actualizados.");
+        }
+
 
         private static void BuildSet(Kind kind, string albedoPath, string normalPath, string maskPath)
         {
@@ -382,7 +429,7 @@ namespace RATIX
                     float grime = Fbm(x / (float)Size, y / (float)Size, 6, 6, 51);
 
                     float value = grout
-                        ? 0.3f + grime * 0.1f
+                        ? 0.44f + grime * 0.08f
                         : 0.62f + tint + (grime - 0.5f) * 0.08f;
 
                     c[y * Size + x] = Grey(value);
@@ -479,8 +526,10 @@ namespace RATIX
             {
                 for (int x = 0; x < Size; x++)
                 {
-                    float rib = Mathf.Sin(x * Mathf.PI * 2f / 32f);
-                    float shade = 0.55f + rib * 0.18f;
+                    // Nervio trapezoidal: tramo plano + borde marcado (no una ola).
+                    float raw = Mathf.Sin(x * Mathf.PI * 2f / 32f);
+                    float rib = Mathf.Clamp(raw * 3.2f, -1f, 1f);
+                    float shade = 0.56f + rib * 0.09f;
                     float rust = Mathf.Clamp01((Fbm(x / (float)Size, y / (float)Size, 4, 4, 61) - 0.55f) * 2.5f);
                     float bottom = Mathf.Clamp01((96f - y) / 96f) * 0.35f;
                     rust = Mathf.Clamp01(rust + bottom);
@@ -490,7 +539,7 @@ namespace RATIX
                     Color col = Color.Lerp(metal, oxide, rust * 0.75f);
 
                     c[y * Size + x] = ToColor32(col);
-                    h[y * Size + x] = rib * 0.5f + 0.5f;
+                    h[y * Size + x] = rib * 0.35f + 0.5f;
                     m[y * Size + x] = Mathf.Lerp(0.75f, 0.2f, rust);
                     s[y * Size + x] = Mathf.Lerp(0.4f, 0.12f, rust);
                 }
@@ -636,7 +685,7 @@ namespace RATIX
         private static void WriteNormal(string path, float[] height)
         {
             var pixels = new Color32[Size * Size];
-            const float strength = 2.2f;
+            const float strength = 1.35f;
 
             for (int y = 0; y < Size; y++)
             {
