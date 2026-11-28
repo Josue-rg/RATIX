@@ -1,4 +1,4 @@
-{
+﻿{
   "topbar.clan.label": "Clan",
   "topbar.friends.label": "Amigos",
   "topbar.leaderboard.label": "Clasificación",
@@ -496,5 +496,15 @@
   "value.temple_of_mist": "Templo de la Niebla",
   "loading.title": "CARGANDO",
   "confirm.title": "¿ESTÁS SEGURO?",
+  "quality.low": "BAJO",
+  "quality.medium": "MEDIO",
+  "quality.high": "ALTO",
+  "quality.ultra": "ULTRA",
+  "pause.title": "PAUSA",
+  "pause.resume": "CONTINUAR",
+  "pause.exit": "SALIR AL LOBBY",
+  "pause.quality": "GRÁFICOS",
+  "pause.quality_hint": "CALIDAD",
+  "pause.hint": "ESC · CONTINUAR",
   "settings.confirm_apply": "¿Aplicar todos los cambios de ajustes?"
 }

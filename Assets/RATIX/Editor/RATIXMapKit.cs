@@ -569,8 +569,29 @@ namespace RATIX
             return go;
         }
 
-        public static void SetArray(SerializedObject serialized, string field, Object[] values)
+        /// <summary>
+        /// Devuelve el componente del perfil o lo crea, y lo guarda como sub-asset
+        /// del .asset. Sin esto, <c>profile.Add&lt;T&gt;</c> deja el componente con
+        /// HideAndDontSave y el postprocesado se pierde al recargar la escena.
+        /// </summary>
+        public static T EnsureProfileComponent<T>(VolumeProfile profile) where T : VolumeComponent
         {
+            if (profile == null) return null;
+
+            T component = profile.TryGet<T>(out var existing) ? existing : profile.Add<T>(true);
+            if (component == null) return null;
+
+            if (!AssetDatabase.Contains(component))
+            {
+                component.hideFlags = HideFlags.HideInInspector;
+                AssetDatabase.AddObjectToAsset(component, profile);
+                EditorUtility.SetDirty(profile);
+            }
+
+            return component;
+        }
+
+        public static void SetArray(SerializedObject serialized, string field, Object[] values)        {
             var array = serialized.FindProperty(field);
             if (array == null) return;
 
@@ -617,8 +638,9 @@ namespace RATIX
             {
                 var go = renderer.gameObject;
 
+                var flags = GameObjectUtility.GetStaticEditorFlags(go);
                 GameObjectUtility.SetStaticEditorFlags(go,
-                    StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
+                    flags | StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic | StaticEditorFlags.OccludeeStatic);
                 statics++;
 
                 // Sin collider = pieza decorativa: no necesita proyectar sombra.

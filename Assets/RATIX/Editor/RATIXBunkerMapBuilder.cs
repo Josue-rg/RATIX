@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
@@ -583,7 +583,7 @@ namespace RATIX
             var volume = volumeGo.AddComponent<Volume>();
             volume.isGlobal = true;
             volume.priority = 0f;
-            volume.profile = profile;
+            volume.sharedProfile = profile;
         }
 
         private static void CeilingLamp(Transform parent, string name, Vector3 position, float intensity,
@@ -655,7 +655,7 @@ namespace RATIX
 
         private static T ProfileComponent<T>(VolumeProfile profile) where T : VolumeComponent
         {
-            return profile.TryGet<T>(out var existing) ? existing : profile.Add<T>(true);
+            return RATIXMapKit.EnsureProfileComponent<T>(profile);
         }
 
         private static MapDefinition BuildGameplay(Transform mapRoot)

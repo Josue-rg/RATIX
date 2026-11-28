@@ -27,7 +27,10 @@ Assets/RATIX/Maps/
 ├── BunkerK9/  HaciendaAlba/  ShipAurora/  TempleMist/   ← Zombi
 └── Shared/                                      ← común a todos
     ├── Prefabs/Player_FPS.prefab
-    └── Materials/ (M_Tracer, VM_* del arma)
+    ├── Prefabs/Detail/                          ← props del remaster
+    ├── Materials/ (M_Tracer, VM_* del arma)
+    ├── Materials/Detail/                        ← acero, óxido, madera, tela…
+    └── Textures/                                ← T_*_A / _N / _M
 ```
 
 Regla: **un mapa = una carpeta** (`Art/` + `Prefabs/` + escena). Lo compartido
@@ -148,9 +151,20 @@ Ruinas **96 × 80 m**, 12 jugadores, con niebla densa.
 | `Espacio` | Saltar |
 | `C` | Agacharse |
 | `Clic` | Disparar |
-| `Esc` | Liberar el ratón (clic para volver a capturarlo) |
+| `Esc` | Menú de pausa: continuar, calidad gráfica o **salir al lobby** |
 
 Arma, movimiento y blancos se ajustan **en el Inspector** (Regla 3).
+
+### Menú de pausa
+
+Todos los mapas llevan `HUD/PauseMenu` (creado en la escena, Regla 5). Con `Esc`
+se detiene el tiempo, se libera el cursor y se puede:
+
+- **CONTINUAR** (o `Esc` otra vez).
+- **GRAPHICS**: chip `BAJO / MEDIO / ALTO / ULTRA`; se aplica al instante.
+- **SALIR AL LOBBY**: carga `Lobby`.
+
+El nivel por defecto es **Bajo**; ver [`Graficos.md`](Graficos.md).
 
 ---
 
@@ -272,6 +286,34 @@ Menú **`RATIX ▸ Mapas`**:
 
 > ⚠️ **Reconstruir un mapa borra su horneado.** Después de `Construir mapa…`,
 > vuelve a ejecutar **Preparar** y **Hornear** en esa escena.
+
+### Remaster visual (mapas Shooter)
+
+Los cuatro mapas Shooter pasan por `RATIXMapDetail.Apply` al construirse y también
+se pueden remasterizar sin reconstruir:
+
+| Menú | Qué hace |
+|---|---|
+| `RATIX ▸ Mapas ▸ Remaster visual (escena abierta)` | Materiales + detalle + luz + pausa + preparar horneado |
+| `RATIX ▸ Mapas ▸ Remaster mapas Shooter (los 4)` | Aplica el pase a Foundry, Kasbah, Muelle 7 y Metro |
+| `RATIX ▸ Mapas ▸ Menú de pausa (escena abierta)` | Solo crea la interfaz de pausa |
+
+**Materiales:** `RATIXSurfaceLibrary` genera texturas de 512 px con **albedo +
+normal + máscara metálico/liso** y las asigna respetando el `_BaseColor` de cada
+mapa. Nada de materiales del arma, agua, cristales ni emisivos se toca.
+
+**Detalle:** zócalos, cornisas, tuberías con abrazaderas, pilastras, bandejas de
+cables, rejillas, equipos de aire, lámparas, toldos, vigas, faroles, barriles,
+pallets, cajas, sacos, bancos, bolardos, carteles de salida, manchas y charcos.
+Las caras de los edificios solo se decoran si tienen 2 m libres delante y los
+props se colocan con `CheckBox` + 4-5 m alrededor de los spawns.
+
+**Capas de calidad:** `Detail/Structure` (siempre), `Detail/HighDetail` (Alto y
+Ultra) y `Detail/UltraDetail` (polvo, solo Ultra). Ver
+[`Graficos.md`](Graficos.md).
+
+> ⚠️ Después de remasterizar hay que **hornear** la luz de cada mapa para que las
+> lámparas nuevas enciendan (`RATIX ▸ Mapas ▸ Hornear luz`).
 
 ### Lo que sigue sin LODs
 

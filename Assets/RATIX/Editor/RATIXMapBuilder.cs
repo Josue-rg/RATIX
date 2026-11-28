@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -89,6 +89,8 @@ namespace RATIX
             MapDefinition definition = BuildGameplay(mapRoot);
             BuildPlayer(definition);
             BuildHud();
+
+            RATIXMapDetail.Apply(mapRoot, environment, definition, MapTheme.Foundry);
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -734,7 +736,7 @@ namespace RATIX
             var volume = volumeGo.AddComponent<Volume>();
             volume.isGlobal = true;
             volume.priority = 0f;
-            volume.profile = profile;
+            volume.sharedProfile = profile;
         }
 
         private static void PointLight(Transform parent, string name, Vector3 position, Color color, float intensity, float range)
@@ -788,7 +790,7 @@ namespace RATIX
         /// <summary>Devuelve el componente del perfil o lo crea si aún no existe.</summary>
         private static T ProfileComponent<T>(VolumeProfile profile) where T : VolumeComponent
         {
-            return profile.TryGet<T>(out var existing) ? existing : profile.Add<T>(true);
+            return RATIXMapKit.EnsureProfileComponent<T>(profile);
         }
 
         // ------------------------------------------------------------------

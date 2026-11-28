@@ -42,4 +42,7 @@ Sala donde hay **2 equipos** que se pelean con armas.
 - **Metro Línea 9** (`shooter_metro9`): estación subterránea 84 × 60 m. Andenes
   elevados, foso de vías con un tren parado, entreplanta y vestíbulos con tornos.
 - Ver [`Mapas.md`](Mapas.md).
+- **Remaster visual**: los cuatro mapas Shooter llevan texturas con normal map,
+  detalle geométrico, luz horneada y postprocesado. Cada mapa tiene menú de pausa
+  (`Esc`) con calidad gráfica y salida al lobby. Ver [`Graficos.md`](Graficos.md).
 - **Pendiente:** enlazarlos al carrusel de mapas de *Crear sala*.

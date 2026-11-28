@@ -10,6 +10,7 @@ namespace RATIX
     public class SettingsModalController : MonoBehaviour
     {
         [SerializeField] private LanguageSwitch languageSwitch;
+        [SerializeField] private QualityChip qualityChip;
         [SerializeField] private Button applyButton;
         [SerializeField] private ConfirmModal confirmModal;
 
@@ -25,11 +26,13 @@ namespace RATIX
         {
             Resolve();
             if (languageSwitch != null) languageSwitch.ResetPending();
+            if (qualityChip != null) qualityChip.ResetPending();
         }
 
         private void Resolve()
         {
             if (languageSwitch == null) languageSwitch = GetComponentInChildren<LanguageSwitch>(true);
+            if (qualityChip == null) qualityChip = GetComponentInChildren<QualityChip>(true);
             if (applyButton == null)
             {
                 var t = transform.Find("Window/ApplyButton");
@@ -74,6 +77,7 @@ namespace RATIX
         private void ApplyConfirmed()
         {
             if (languageSwitch != null) L.SetLanguage(languageSwitch.Pending);
+            if (qualityChip != null) qualityChip.Apply();
 
             Debug.Log("[RATIX] Settings applied.");
             gameObject.SetActive(false);

@@ -61,6 +61,13 @@ armas y diferentes cosas.
   - Zombi: **Búnker K-9**, **Hacienda El Alba**, **Carguero Aurora** y
     **Templo de la Niebla**.
   Ver [`docs/Mapas.md`](Mapas.md).
+- **Gráficos**: cuatro niveles (**Bajo / Medio / Alto / Ultra**) con **Bajo por
+  defecto**. Se cambian en **Ajustes** (chip de calidad + APPLY) o dentro de un
+  mapa con **`Esc` ▸ menú de pausa ▸ GRAPHICS**. El menú de pausa también lleva
+  **SALIR AL LOBBY**. Ver [`docs/Graficos.md`](Graficos.md).
+- **Remaster Shooter**: los cuatro mapas Shooter llevan texturas con **normal
+  map**, detalle geométrico (tuberías, vigas, lámparas, props), luz y
+  postprocesado nuevos. El detalle caro se apaga solo en Bajo/Medio.
 
 ---
 
@@ -449,6 +456,7 @@ por defecto: hay que reaplicar estos colores después.
 ## Documentación
 
 - [Localización / idiomas](Localizacion.md) — obligatorio para todo texto nuevo
+- [Gráficos y rendimiento](Graficos.md) — niveles de calidad y menú de pausa
 - [Mapas](Mapas.md) — estructura de carpetas de mapas y mapa Foundry
 - [Modo Zombi](Modo-Zombi.md)
 - [Modo Shooter](Modo-Shooter.md)

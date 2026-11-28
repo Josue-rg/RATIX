@@ -1,4 +1,4 @@
-{
+﻿{
   "topbar.clan.label": "Clan",
   "topbar.friends.label": "Friends",
   "topbar.leaderboard.label": "Leaderboard",
@@ -496,5 +496,15 @@
   "value.temple_of_mist": "Temple of Mist",
   "loading.title": "LOADING",
   "confirm.title": "ARE YOU SURE?",
+  "quality.low": "LOW",
+  "quality.medium": "MEDIUM",
+  "quality.high": "HIGH",
+  "quality.ultra": "ULTRA",
+  "pause.title": "PAUSED",
+  "pause.resume": "RESUME",
+  "pause.exit": "EXIT TO LOBBY",
+  "pause.quality": "GRAPHICS",
+  "pause.quality_hint": "QUALITY",
+  "pause.hint": "ESC · RESUME",
   "settings.confirm_apply": "Apply all settings changes?"
 }
