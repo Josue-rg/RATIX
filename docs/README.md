@@ -48,6 +48,10 @@ armas y diferentes cosas.
    nuevo lleva ID + `TextLocalizer`, con su clave en `en.json` y `es.json`, según
    [`docs/Localizacion.md`](Localizacion.md). Al documentar o agregar una
    instrucción/pantalla nueva se sigue ese mismo documento.
+6. **Skills de Unity del proyecto:** el paquete *Unity Agent Skills* está
+   instalado **solo para RATIX** en `.opencode/skills/` (14 skills + referencias).
+   No se instala en la configuración global. Empezar siempre por
+   `unity-visual-first`.
 
 ---
 
@@ -367,8 +371,7 @@ por defecto: hay que reaplicar estos colores después.
 
 - [Localización / idiomas](Localizacion.md) — obligatorio para todo texto nuevo
 - [Gráficos y rendimiento](Graficos.md) — niveles de calidad y menú de pausa
-- [Desarrollo de mapas](Mapas-Desarrollo.md) — guía para crear y modificar mapas
-- [Mapas](Mapas.md) — estructura de carpetas de mapas y mapa Foundry
+- [Mapas](Mapas.md) — estado, base técnica y reglas (sin mapas todavía)
 - [Modo Zombi](Modo-Zombi.md)
 - [Modo Shooter](Modo-Shooter.md)
 - [Modo Aventura](Modo-Aventura.md)

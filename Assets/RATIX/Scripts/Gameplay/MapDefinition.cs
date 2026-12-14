@@ -18,23 +18,23 @@ namespace RATIX
 
         [Header("Identidad")]
         [Tooltip("ID estable del mapa (minúsculas, sin espacios).")]
-        [SerializeField] private string mapId = "shooter_foundry";
+        [SerializeField] private string mapId = "zombie_map";
         [Tooltip("Clave de localización del nombre (value.*), como en el carrusel de salas.")]
-        [SerializeField] private string nameKey = "value.foundry";
+        [SerializeField] private string nameKey = "value.map";
         [Tooltip("Texto de respaldo si la clave no existe en la tabla de idioma.")]
-        [SerializeField] private string displayName = "Foundry";
+        [SerializeField] private string displayName = "Map";
 
         [Header("Partida")]
-        [SerializeField] private GameMode mode = GameMode.Shooter;
+        [SerializeField] private GameMode mode = GameMode.Zombie;
         [SerializeField, Min(1)] private int teams = 2;
-        [SerializeField, Min(1)] private int recommendedPlayers = 8;
+        [SerializeField, Min(1)] private int recommendedPlayers = 12;
         [SerializeField, Min(10f)] private float roundSeconds = 600f;
         [Tooltip("Escena que se carga para jugar este mapa.")]
-        [SerializeField] private string sceneName = "ShooterMap_01";
+        [SerializeField] private string sceneName = "";
 
         [Header("Arena")]
         [Tooltip("Ancho (X), alto (Y) y largo (Z) del área jugable, en metros.")]
-        [SerializeField] private Vector3 arenaSize = new Vector3(92f, 7f, 68f);
+        [SerializeField] private Vector3 arenaSize = new Vector3(60f, 8f, 60f);
 
         [Header("Aparición")]
         [SerializeField] private SpawnPoint[] spawnPoints;

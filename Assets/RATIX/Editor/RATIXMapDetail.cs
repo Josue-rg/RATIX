@@ -183,40 +183,6 @@ namespace RATIX
             EditorSceneManager.SaveScene(scene);
         }
 
-        [MenuItem("RATIX/Mapas/Remaster mapas Shooter (los 4)", false, 912)]
-        public static void RemasterShooterMaps()
-        {
-            EditorSceneManager.SaveOpenScenes();
-
-            string[] scenes =
-            {
-                "Assets/RATIX/Maps/Foundry/ShooterMap_01.unity",
-                "Assets/RATIX/Maps/Kasbah/ShooterMap_02_Kasbah.unity",
-                "Assets/RATIX/Maps/Pier7/ShooterMap_03_Muelle7.unity",
-                "Assets/RATIX/Maps/Metro9/ShooterMap_04_Metro9.unity"
-            };
-
-            foreach (var path in scenes)
-            {
-                var scene = EditorSceneManager.OpenScene(path, OpenSceneMode.Single);
-                var definition = Object.FindAnyObjectByType<MapDefinition>();
-                if (definition == null)
-                {
-                    Debug.LogWarning("[RATIX] Sin MapDefinition en " + path);
-                    continue;
-                }
-
-                Apply(definition.transform.root, FindEnvironment(definition), definition, ThemeFor(definition.MapId));
-                RATIXLightingTools.PrepareOpenScene();
-
-                EditorSceneManager.MarkSceneDirty(scene);
-                EditorSceneManager.SaveScene(scene);
-                Debug.Log("[RATIX] Remaster visual: " + scene.name);
-            }
-
-            Debug.Log("[RATIX] Los 4 mapas Shooter quedaron remasterizados. Hornea la luz de cada uno.");
-        }
-
         // ------------------------------------------------------------------
         // Pase principal
         // ------------------------------------------------------------------

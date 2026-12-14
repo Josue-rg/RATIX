@@ -2,7 +2,8 @@
 
 > **Estado:** implementado. Cuatro niveles (**Bajo / Medio / Alto / Ultra**) con
 > **Bajo por defecto**, menú de pausa en los mapas con salida al lobby y un pase
-> de remaster visual aplicado a los mapas Shooter.
+> de remaster visual reutilizable. Ahora mismo no hay mapas: se borraron para
+> empezar de cero (ver [`Mapas.md`](Mapas.md)).
 
 ---
 
@@ -111,10 +112,9 @@ botones funcionen con el Input System nuevo.
 | `Scripts/Gameplay/MapPauseMenu.cs` | Abre/cierra la pausa, pausa el tiempo y sale al lobby |
 | `Editor/RATIXSurfaceLibrary.cs` | Texturas procedurales **albedo + normal + metallic/smoothness** y upgrade de materiales |
 | `Editor/RATIXMapDetail.cs` | Pase de remaster: materiales, detalle, luz, postprocesado y menú de pausa |
-| `Editor/RATIXShooterRemasterQueue.cs` | Cola que remasteriza y hornea los 4 mapas Shooter seguidos |
 
 El proceso completo, convenciones y trampas está en
-[`Mapas-Desarrollo.md`](Mapas-Desarrollo.md).
+[`Mapas.md`](Mapas.md).
 
 > Los componentes del `VolumeProfile` se guardan como **sub-assets** del `.asset`
 > (`RATIXMapKit.EnsureProfileComponent`). Si se crean solo con `profile.Add<T>()`
@@ -130,18 +130,15 @@ Todo respeta las reglas del proyecto:
 
 ---
 
-## 5. Remaster visual de los mapas Shooter
+## 5. Remaster visual de mapas
 
-Menú **`RATIX ▸ Mapas`**:
+Menú **`RATIX ▸ Mapas`** (se aplica a la escena abierta; hoy no hay mapas):
 
 | Opción | Qué hace |
 |---|---|
 | **Remaster visual (escena abierta)** | Aplica materiales + detalle + luz + pausa y prepara la luz horneada |
 | **Ajustar luz y post (escena abierta)** | Reaplica sol, relleno, cielo, niebla y postprocesado sin tocar el detalle |
 | **Menú de pausa (escena abierta)** | Solo crea la interfaz de pausa |
-| **Remaster mapas Shooter (los 4)** | Recorre Foundry, Kasbah, Muelle 7 y Metro Línea 9 y aplica el pase |
-| **Remaster + hornear mapas Shooter (los 4)** | Hace el pase completo y hornea la luz de cada mapa, uno detrás de otro |
-| **Regenerar texturas y materiales** | Rehace los 12 juegos de texturas y reaplica los materiales de los 4 mapas |
 
 ### 5.1 Materiales
 
@@ -196,8 +193,6 @@ cristales y los emisivos **no se tocan**.
 
 > Al remasterizar se ejecuta **Preparar luz horneada**. Falta **Hornear luz**
 > (`RATIX ▸ Mapas ▸ Hornear luz`) para que las lámparas nuevas iluminen.
-> También existe **`RATIX ▸ Mapas ▸ Remaster + hornear mapas Shooter (los 4)`**,
-> que hace todo el proceso seguido, mapa a mapa.
 
 ---
 
@@ -232,6 +227,6 @@ cristales y los emisivos **no se tocan**.
 
 1. ¿El nivel por defecto sigue siendo **Bajo**?
 2. ¿`RATIX ▸ Localización ▸ Ver faltantes` sale limpio?
-3. ¿Los 4 mapas Shooter tienen luz horneada después del remaster?
+3. ¿Los mapas nuevos tienen luz horneada después del remaster?
 4. ¿La build WebGL sigue por debajo de ~50 MB?
 5. ¿Se probó `Esc` → SALIR AL LOBBY en un mapa?

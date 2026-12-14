@@ -200,35 +200,6 @@ namespace RATIX
             AssetDatabase.SaveAssets();
         }
 
-        [MenuItem("RATIX/Mapas/Regenerar texturas y materiales", false, 916)]
-        public static void RegenerateMenu()
-        {
-            RegenerateAll();
-
-            string[] folders =
-            {
-                "Assets/RATIX/Maps/Foundry/Art/Materials",
-                "Assets/RATIX/Maps/Kasbah/Art/Materials",
-                "Assets/RATIX/Maps/Pier7/Art/Materials",
-                "Assets/RATIX/Maps/Metro9/Art/Materials",
-                "Assets/RATIX/Maps/Shared/Materials/Detail"
-            };
-
-            int count = 0;
-            foreach (var folder in folders)
-            {
-                foreach (var guid in AssetDatabase.FindAssets("t:Material", new[] { folder }))
-                {
-                    var material = AssetDatabase.LoadAssetAtPath<Material>(AssetDatabase.GUIDToAssetPath(guid));
-                    if (material != null && Upgrade(material)) count++;
-                }
-            }
-
-            AssetDatabase.SaveAssets();
-            Debug.Log("[RATIX] Texturas regeneradas y " + count + " materiales actualizados.");
-        }
-
-
         private static void BuildSet(Kind kind, string albedoPath, string normalPath, string maskPath)
         {
             var albedo = new Color32[Size * Size];

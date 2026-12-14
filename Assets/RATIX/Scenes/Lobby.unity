@@ -9556,11 +9556,7 @@ MonoBehaviour:
   spacing: 118
   lerpSpeed: 6
   selectionLabel: {fileID: 250810310}
-  selectionNames:
-  - Foundry
-  - Kasbah
-  - Pier 7
-  - Metro Line 9
+  selectionNames: []
 --- !u!1 &82136095
 GameObject:
   m_ObjectHideFlags: 0
@@ -19148,16 +19144,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RATIX.MapLauncher
   carousel: {fileID: 81093527}
-  sceneNames:
-  - ShooterMap_01
-  - ShooterMap_02_Kasbah
-  - ShooterMap_03_Muelle7
-  - ShooterMap_04_Metro9
-  nameKeys:
-  - value.foundry
-  - value.kasbah
-  - value.pier_7
-  - value.metro_line_9
+  sceneNames: []
+  nameKeys: []
   loadingScreen: {fileID: 791784924}
 --- !u!1 &174790477
 GameObject:
@@ -27228,7 +27216,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Hacienda
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -30175,7 +30163,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Hacienda
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -52956,16 +52944,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RATIX.MapLauncher
   carousel: {fileID: 1947388879}
-  sceneNames:
-  - ShooterMap_01
-  - ShooterMap_02_Kasbah
-  - ShooterMap_03_Muelle7
-  - ShooterMap_04_Metro9
-  nameKeys:
-  - value.foundry
-  - value.kasbah
-  - value.pier_7
-  - value.metro_line_9
+  sceneNames: []
+  nameKeys: []
   loadingScreen: {fileID: 791784924}
 --- !u!1 &510255390
 GameObject:
@@ -79247,11 +79227,7 @@ MonoBehaviour:
   spacing: 118
   lerpSpeed: 6
   selectionLabel: {fileID: 280301205}
-  selectionNames:
-  - Bunker K-9
-  - Hacienda El Alba
-  - Cargo Ship Aurora
-  - Temple of Mist
+  selectionNames: []
 --- !u!114 &749337725
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -119021,16 +118997,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RATIX.MapLauncher
   carousel: {fileID: 1419761842}
-  sceneNames:
-  - ZombieMap_01_Bunker
-  - ZombieMap_02_Hacienda
-  - ZombieMap_03_Carguero
-  - ZombieMap_04_Templo
-  nameKeys:
-  - value.bunker_k_9
-  - value.hacienda_el_alba
-  - value.cargo_ship_aurora
-  - value.temple_of_mist
+  sceneNames: []
+  nameKeys: []
   loadingScreen: {fileID: 791784924}
 --- !u!1 &1100392878
 GameObject:
@@ -141092,7 +141060,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Hacienda
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -149924,11 +149892,7 @@ MonoBehaviour:
   spacing: 118
   lerpSpeed: 6
   selectionLabel: {fileID: 1547008541}
-  selectionNames:
-  - Bunker K-9
-  - Hacienda El Alba
-  - Cargo Ship Aurora
-  - Temple of Mist
+  selectionNames: []
 --- !u!1 &1420837236
 GameObject:
   m_ObjectHideFlags: 0
@@ -162944,7 +162908,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Hacienda
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2180264, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
@@ -201487,11 +201451,7 @@ MonoBehaviour:
   spacing: 118
   lerpSpeed: 6
   selectionLabel: {fileID: 1334967541}
-  selectionNames:
-  - Foundry
-  - Kasbah
-  - Pier 7
-  - Metro Line 9
+  selectionNames: []
 --- !u!1 &1947644461
 GameObject:
   m_ObjectHideFlags: 0
@@ -221806,16 +221766,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RATIX.MapLauncher
   carousel: {fileID: 749337724}
-  sceneNames:
-  - ZombieMap_01_Bunker
-  - ZombieMap_02_Hacienda
-  - ZombieMap_03_Carguero
-  - ZombieMap_04_Templo
-  nameKeys:
-  - value.bunker_k_9
-  - value.hacienda_el_alba
-  - value.cargo_ship_aurora
-  - value.temple_of_mist
+  sceneNames: []
+  nameKeys: []
   loadingScreen: {fileID: 791784924}
 --- !u!1 &2146805956
 GameObject:
