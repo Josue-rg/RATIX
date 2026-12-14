@@ -33,51 +33,13 @@ armas y diferentes cosas.
 
 ---
 
-## Estado actual del proyecto
-
-- Motor: **Unity 6 (6000.6.0f1)** con **URP** y el nuevo **Input System**.
-- **Lobby** (`Assets/RATIX/Scenes/Lobby.unity`) con:
-  - **Selector de modo** (Zombi / Shooter / Aventura).
-  - **Paneles de modo**: lista de salas + **Juego rápido** (carrusel de modo,
-    descripción, accesorios, UNIRSE) + **Crear sala** (selección de modo y mapa,
-    ajustes: nombre, rondas, jugadores, contraseña, etc.).
-  - **Hall** (dentro de una sala): equipos, jugadores y **armas siempre visibles**
-    + panel **Ajustes**.
-  - **Modales flotantes** (se cierran con X): **Clan** (buscar / crear / dentro
-    del clan), **Clasificación** (ranking por modo) y **Eventos** (secciones).
-- TextMeshPro importado (fuente por defecto LiberationSans).
-- **Entrada del juego**: `SplashScreen` (logo RATIX + barra, 3.5 s) → `LoginScreen`
-  → lobby. Lo controla `AppFlowController` en `LobbyCanvas`; el login es visual
-  (sin servidor) y avisa con el evento `LoggedIn`. Incluye botón
-  **Continue with Google** (visual, sin configurar) y en Perfil una tarjeta para
-  **vincular la cuenta de Google**.
-- **Agenda**: calendario real con el mes y el día actuales (`AgendaCalendar`),
-  marca el día de hoy y se adapta a 4, 5 o 6 semanas.
-- **Ajustes**: los cambios (incluido el idioma) no se aplican al pulsar; al dar
-  **APPLY** se abre `ConfirmModal` y solo al confirmar se aplican.
-- **Mapas**: ocho mapas jugables de prueba, con un controlador FPS que usa el
-  **modelo de arma real** del proyecto:
-  - Shooter: **Foundry**, **Kasbah**, **Muelle 7** y **Metro Línea 9**.
-  - Zombi: **Búnker K-9**, **Hacienda El Alba**, **Carguero Aurora** y
-    **Templo de la Niebla**.
-  Ver [`docs/Mapas.md`](Mapas.md).
-- **Gráficos**: cuatro niveles (**Bajo / Medio / Alto / Ultra**) con **Bajo por
-  defecto**. Se cambian en **Ajustes** (chip de calidad + APPLY) o dentro de un
-  mapa con **`Esc` ▸ menú de pausa ▸ GRAPHICS**. El menú de pausa también lleva
-  **SALIR AL LOBBY**. Ver [`docs/Graficos.md`](Graficos.md).
-- **Remaster Shooter**: los cuatro mapas Shooter llevan texturas con **normal
-  map**, detalle geométrico (tuberías, vigas, lámparas, props), luz y
-  postprocesado nuevos. El detalle caro se apaga solo en Bajo/Medio.
-
----
-
 ## Convenciones de trabajo (Unity)
 
 1. **Paneles dispersos (como frames de Figma):** cada pantalla/panel está en una
    posición distinta de la escena para editarlo por separado; `LobbyController`
    los **reposiciona a la vista** y alterna su visibilidad en runtime.
    (Procedimiento obligatorio en la **Regla 5**.)
-2. **Modales:** ventana flotante con fondo oscurecido + botón **X ó Cerrar** para cerrar.
+2. **Modales:** ventana flotante con fondo oscurecido + botón **Cerrar** para cerrar.
 3. **Copiar estilo:** para replicar una interfaz se **clona** el box de referencia
    (no se rehace); los textos se ajustan después.
 4. **Edición manual en el editor + MCP:** el diseño se edita a mano en Unity; el
@@ -123,9 +85,7 @@ pone encima y la muestra. Así cada interfaz se puede editar por separado y,
 aun así, el flujo en juego es el correcto.
 
 > ❌ Prohibido: apilar interfaces una sobre otra en el área visible del lobby.
->
 > ❌ Prohibido: crear la interfaz instanciándola por código en runtime.
->
 > ✅ Correcto: se crea y se edita en la escena, estacionada aparte; el script
 > solo la **abre/cierra y la reposiciona**.
 
@@ -136,7 +96,7 @@ Solo **crea** objetos nuevos: no modifica ni repinta interfaces existentes.
 
 | Opción | Qué hace |
 |---|---|
-| **Crear modal vacío** | Modal 1920 × 1080 con fondo oscuro, `Window` de 900 × 620, título, X y área de contenido. Ya sale con los sprites en `Sliced` y el estacionamiento asignado |
+| **Crear modal vacío** | Modal 1920 × 1080 con fondo oscuro, `Window` de 900 × 620, título, Cerrar y área de contenido. Ya sale con los sprites en `Sliced` y el estacionamiento asignado |
 | **Crear panel de contenido vacío** | Panel 1460 × 1008 dentro de `Content`, con header (Back + título) y cuerpo |
 | **Duplicar fila seleccionada** | Clona la fila elegida, la renombra (`Room3` → `Room4`) y la baja el alto + 8 px |
 | **Ver siguiente hueco (modal / panel)** | Muestra la coordenada libre para no montar interfaces encima de otras |
@@ -183,50 +143,6 @@ flotante → opción 2.** En ningún caso se pone una interfaz encima del lobby 
 editor para "ver cómo queda".
 
 #### 5.4 Mapa de parking actual y accesos
-
-Canvas de referencia 1920 × 1080, ancla y pivot `0,0`:
-
-| Objeto | Posición en el editor |
-|---|---|
-| Lobby (vista real) | `0, 0` |
-| `EventsModal` | `−2037, 0` |
-| `SettingsModal` | `−2037, 1120` |
-| `ProfileModal` | `−2037, 2200` |
-| `AgendaModal` | `−2037, 3320` |
-| `ClanModal` | `0, 2200` |
-| `LeaderboardModal` | `0, 1120` |
-| `KickModal` | `2006, 2109` |
-| `InviteModal` | `2006, 3280` |
-| `FriendsModal` | `2006, 0` |
-| `MailModal` | `0, −421.88` (se abre en `0, 77`) |
-| `InviteReceivedModal` | `0, −880` (se abre en `0, 77`) |
-| `SplashScreen` | `0, 3320` (se muestra a pantalla completa al iniciar) |
-| `LoginScreen` | `0, 5560` (se muestra después del splash) |
-| `ConfirmModal` | `0, 4440` (mini modal de confirmación reutilizable) |
-| `ZombieModePanel` | `1546, 0` |
-| `ShooterModePanel` | `3557, 0` |
-| `AdventureModePanel` | `5565, 0` |
-| `ZombieHallModelPanel` | `1546, 1076` |
-| `ShooterHallModelPanel` | `3557, 1076` |
-| `StoreModelPanel` | `1546, −1074` |
-| `WarehouseModelPanel` | `1546, −2135` |
-| `CharactersPanel` | `3557, −1074` |
-
-Qué abre cada cosa:
-
-| Acción | Interfaz |
-|---|---|
-| Clic en `LeftColumn/PlayerCard` | `ProfileModal` |
-| `LeftColumn/BottomNav/Schedule` | `AgendaModal` |
-| `LeftColumn/BottomNav/Settings` | `SettingsModal` |
-| `TopBar/Friends` | `FriendsModal` (lista + chat; `SEGUIR` lleva al hall) |
-| `LeftColumn/CharacterPanel/CharacterButton` | `CharactersPanel` |
-| `ProfileModal > CHANGE CHARACTER` | `CharactersPanel` |
-| `CharactersPanel > Header/Back` | pantalla anterior |
-
-Los paneles de contenido se reposicionan a la vista en `Start()` (array `panels`)
-y `ShowContent()` alterna su visibilidad; los modales se abren con `OpenModal()`
-(posición cero + `SetAsLastSibling`).
 
 **Guías de posición (solo editor):** para las interfaces que se editan
 estacionadas pero se colocan por código (como el chat de `FriendsModal`) hay un
@@ -306,11 +222,6 @@ its LFS budget"*. El proyecto pesa ~8 MB, así que todavía no lo necesita.
    `git lfs migrate import --include="*.fbx,*.blend"`.
 3. Flujo recomendado de modelado: trabajar el `.blend` fuera del repo y subir
    solo el `.fbx` exportado y liviano dentro de `Assets/`.
-
-**Capturas y temporales:** `/Screenshots/` está en `.gitignore`; las capturas de
-trabajo nunca se suben. `Library/`, `Temp/`, `Logs/` y `obj/` también quedan
-fuera del control de versiones.
-
 ---
 
 ## Despliegue web (estado actual)
@@ -370,7 +281,6 @@ git add index.html Build TemplateData Data
 git commit -m "build web"
 git push
 ```
-
 Pages reconstruye solo en 1-3 min (pestaña **Actions** → *pages build and
 deployment*).
 
