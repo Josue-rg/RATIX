@@ -1,0 +1,5 @@
+﻿deck = box(1.0, 4.2, 0.16) | move(0, -2.1, 0.08)
+rails = [box(0.08, 4.2, 0.12) | move(s*0.46, -2.1, 0.22) for s in [-1, 1]]
+cleats = [box(1.0, 0.08, 0.04) | move(0, -2.1 + d, 0.18) for d in [-1.6, -0.8, 0, 0.8, 1.6]]
+plank = [deck] + rails + cleats
+plank = plank | rot(-90, 0, 0) | unwrap()

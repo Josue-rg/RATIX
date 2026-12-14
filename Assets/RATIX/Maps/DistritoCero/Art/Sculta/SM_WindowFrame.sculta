@@ -1,0 +1,6 @@
+﻿jambs = [box(0.14, 0.68, 2.0) | move(s*0.93, 0, 2.0) for s in [-1, 1]]
+sill = box(2.16, 0.68, 0.1) | move(0, 0, 0.95)
+head = box(2.16, 0.68, 0.1) | move(0, 0, 3.05)
+mullion = box(0.05, 0.66, 2.0) | move(0, 0, 2.0)
+frame = jambs + [sill, head, mullion]
+frame = frame | rot(-90, 0, 0) | unwrap()

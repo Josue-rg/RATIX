@@ -1,0 +1,2 @@
+﻿cover = box(1, 1, 1) | move(0, 0, 0.5) | bevel(top_rim, 0.08, 2)
+cover = cover | rot(-90, 0, 0) | unwrap()

@@ -1,0 +1,17 @@
+﻿W = 3
+R = 8
+H = 2.6
+N = 13
+T = R / N
+RISE = H / N
+steps = [box(W, T, (i+1)*RISE) | move(0, -(i*T + T/2), (i+1)*RISE/2) for i in range(N)]
+ANG = atan(H / R)
+ANGD = ANG * 180 / pi
+L = sqrt(R*R + H*H)
+SIDE = W/2 - 0.06
+stringers = [box(0.12, L, 0.3) | rot(-ANGD, 0, 0) | move(s, -R/2 - 0.15*sin(ANG), H/2 - 0.15*cos(ANG)) for s in [-SIDE, SIDE]]
+rails = [box(0.06, L, 0.06) | rot(-ANGD, 0, 0) | move(s, -R/2, H/2 + 1) for s in [-SIDE, SIDE]]
+pairs = [(-SIDE, 0.15), (SIDE, 0.15), (-SIDE, 0.5), (SIDE, 0.5), (-SIDE, 0.85), (SIDE, 0.85)]
+posts = [box(0.06, 0.06, 1) | move(s, -t*R, t*H + 0.5) for (s, t) in pairs]
+stair = steps + stringers + rails + posts
+stair = stair | rot(-90, 0, 0) | unwrap()

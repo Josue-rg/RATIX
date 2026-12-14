@@ -1,0 +1,10 @@
+﻿W = 3.5
+R = 5
+H = 2.2
+ANG = atan(H / R)
+ANGD = ANG * 180 / pi
+L = sqrt(R*R + H*H)
+slab = box(W, L, 0.4) | rot(-ANGD, 0, 0) | move(0, -R/2 - 0.2*sin(ANG), H/2 - 0.2*cos(ANG))
+curbs = [box(0.16, L, 0.22) | rot(-ANGD, 0, 0) | move(s*(W/2 - 0.08), -R/2 + 0.11*sin(ANG), H/2 + 0.11*cos(ANG)) for s in [-1, 1]]
+ramp = [slab] + curbs
+ramp = ramp | rot(-90, 0, 0) | unwrap()

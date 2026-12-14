@@ -1,0 +1,5 @@
+﻿base = box(1.0, 1.0, 0.28) | move(0, 0, 0.14)
+shaft = box(0.8, 0.8, 5.31) | move(0, 0, 2.925)
+capital = box(1.0, 1.0, 0.18) | move(0, 0, 5.66)
+column = [base, shaft, capital]
+column = column | rot(-90, 0, 0) | unwrap()

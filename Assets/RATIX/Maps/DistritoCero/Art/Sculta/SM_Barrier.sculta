@@ -1,0 +1,5 @@
+﻿base = box(3, 0.8, 0.25) | move(0, 0, 0.125)
+mid = box(3, 0.54, 0.6) | move(0, 0, 0.55)
+top = box(3, 0.34, 0.25) | move(0, 0, 0.975)
+barrier = [base, mid, top]
+barrier = barrier | rot(-90, 0, 0) | unwrap()

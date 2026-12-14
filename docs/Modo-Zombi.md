@@ -36,8 +36,7 @@ a los demás (humanos), que se defienden con armas.
 
 ## Mapas
 
-**Pendiente.** Los mapas anteriores se borraron para empezar de cero. El modo
-Zombi es el único foco de trabajo actual; el catálogo y la estructura de los
-mapas nuevos se definirán antes de construirlos.
-
-Ver [`Mapas.md`](Mapas.md).
+**En construcción.** El primer mapa Zombi es **Distrito Cero** (80 × 60 m):
+blockout modelado con patio de supervivientes, plaza con plataforma, almacén con
+entreplanta, calle con pasarela y edificio de dos plantas con azotea. Ya está en
+el carrusel Zombi del lobby para probarlo. Ver [`Mapas.md`](Mapas.md).

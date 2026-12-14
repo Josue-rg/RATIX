@@ -1,0 +1,9 @@
+﻿W = 2
+H = 1.4
+D = 2
+body = box(W - 0.06, D - 0.06, H) | move(0, 0, H/2)
+pairs = [(-1, -1), (-1, 1), (1, -1), (1, 1)]
+posts = [box(0.1, 0.1, H) | move(sx*(W/2 - 0.05), sz*(D/2 - 0.05), H/2) for (sx, sz) in pairs]
+bands = [box(W, D, 0.09) | move(0, 0, H*f) for f in [0.32, 0.72]]
+crate = [body] + posts + bands
+crate = crate | rot(-90, 0, 0) | unwrap()

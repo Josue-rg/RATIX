@@ -1,0 +1,8 @@
+﻿W = 2
+R = 1.5
+H = 1.05
+N = 5
+T = R / N
+RISE = H / N
+steps = [box(W, T, (i+1)*RISE) | move(0, -(i*T + T/2), (i+1)*RISE/2) for i in range(N)]
+steps = steps | rot(-90, 0, 0) | unwrap()

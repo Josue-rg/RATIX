@@ -1,0 +1,6 @@
+﻿base = box(1.6, 1.2, 0.7) | move(0, 0, 0.35)
+ribs = [box(0.08, 1.2, 0.5) | move(x, 0, 0.35) for x in [-0.6, 0, 0.6]]
+cap = box(1.4, 1.0, 0.2) | move(0, 0, 0.8)
+fan = cyl(0.32, 0.06) | move(0, 0, 0.93)
+vent = [base] + ribs + [cap, fan]
+vent = vent | rot(-90, 0, 0) | unwrap()
