@@ -370,6 +370,7 @@ por defecto: hay que reaplicar estos colores después.
 ## Documentación
 
 - [Localización / idiomas](Localizacion.md) — obligatorio para todo texto nuevo
+- [Cuentas (Neon Auth)](Cuentas.md) — registro, login con correo o Google y vincular cuenta
 - [Gráficos y rendimiento](Graficos.md) — niveles de calidad y menú de pausa
 - [Mapas](Mapas.md) — estado, base técnica y reglas (sin mapas todavía)
 - [Modo Zombi](Modo-Zombi.md)

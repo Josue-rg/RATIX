@@ -124,3 +124,9 @@ InitTestScene*.unity*
 !/Build/**
 !/TemplateData/
 !/TemplateData/**
+.neon
+node_modules/
+.env.local
+.env
+.env.*
+!.env.example

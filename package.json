@@ -1,0 +1,22 @@
+{
+  "name": "ratix-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cuentas de RATIX sobre Neon Auth (Managed Better Auth) y Neon Functions/Postgres.",
+  "scripts": {
+    "build": "tsc --noEmit",
+    "test:auth": "node scripts/verify-auth.ts",
+    "deploy": "neon deploy"
+  },
+  "dependencies": {
+    "@neon/config": "^1.14.22",
+    "jose": "^6.1.0",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "@types/pg": "^8.15.6",
+    "typescript": "^5.9.3"
+  }
+}
