@@ -142,6 +142,168 @@ Menús: **`RATIX ▸ Mapas ▸ Completar piezas (Distrito Cero)`** y
 
 Menú: **`RATIX ▸ Mapas ▸ Contenido y azoteas (Distrito Cero)`**.
 
+### Paso 2.3 — alineación de paredes (solo precisión)
+
+Pase de precisión sobre las paredes que el autor estiró. **No mueve X/Z, no cambia
+vanos y no toca props**: solo normaliza alturas y remates.
+
+| Grupo | Remate común |
+|---|---|
+| Perímetro, patio, plaza, pretiles de azotea (almacén y oeste) | **10,70 m** |
+| Almacén (interior) | 6,00 m |
+| Callejón norte | 6,40 m |
+| Edificio oeste (interior) | 5,00 m |
+| Pretil de entreplanta | 4,00 m |
+| Pretiles del catwalk | 4,70 m |
+
+- Los **dinteles** crecen hacia arriba: el fondo del vano se conserva (patio 4,02 /
+  4,04 / 6,05; plaza 5,25 / 5,16; callejón 4,45).
+- Los **remates** (`_Cap`) suben con su pared; el remate huérfano del pretil
+  antiguo del catwalk se eliminó.
+- Las paredes interiores del almacén y del edificio oeste ya estaban parejas y se
+  dejaron como estaban.
+
+Menú: **`RATIX ▸ Mapas ▸ Alinear paredes (Distrito Cero)`**.
+
+### Paso 2.4 — rejas de malla y puertas altas
+
+- Los tres pretiles que el autor renombró **“Rejas”** se convirtieron en **malla
+  de alambre cuadrada plateada** (`M_Reja_Malla`), visible a través pero con un
+  **collider fino de 6 cm** para no poder atravesarla:
+  - azotea este del almacén: **12 × 4,45 m** (cuadrícula de 10 cm);
+  - catwalk sur: **30 × 2,06 m** (cuadrícula de 20 cm);
+  - catwalk norte: **6 × 2,0 m** (cuadrícula de 10 cm).
+  Los objetos siguen llamándose `Rejas`, así que se pueden mover o duplicar.
+- Las **dos puertas altas de la plaza** (z = −5 y 6) bajaron de 5,25 / 5,16 a
+  **4,20 m**, igual que las demás. Los marcos también quedaron a 4,20 m.
+- El **portón del patio** (z = −21) se dejó como estaba.
+
+Menú: **`RATIX ▸ Mapas ▸ Rejas y puertas altas (Distrito Cero)`**.
+
+### Paso 2.5 — todo sólido
+
+- **Todos** los renderers de `Environment` y `Detail` tienen collider: **0 sin
+  collider**. Se añadieron a remates, zócalos, vigas, bordes de losa y franjas.
+- **Contenedores:** collider al tamaño real de la malla (2,64 × 2,6 × 6,12), sin
+  dejar pasar por costillas ni castillos.
+- **Marcos de puerta:** MeshCollider del anillo; el **vano sigue libre** y las
+  puertas son pasables (0 bloqueadas).
+- **Ventanas:** collider de caja invisible que cierra el hueco: se ve a través,
+  no se pasa.
+- **Lucernario:** cristal invisible en la cubierta (6,25 m); no se cae por el hueco.
+- El jugador y el HUD quedan excluidos.
+
+Menú: **`RATIX ▸ Mapas ▸ Hacer todo sólido (Distrito Cero)`**.
+
+### Paso 3 — color base
+
+- **359 renderers** coloreados sin tocar luces, postprocesado, geometría ni
+  colliders. Los materiales originales siguen intactos; el mapa usa **variantes
+  en `Art/Materials/Color/`** que conservan textura, normal y máscara.
+- Paleta:
+  - **Suelo:** asfalto oscuro; plataformas, torre de vigilancia y forjado en
+    hormigón claro.
+  - **Muros por zona:** perímetro gris frío; patio cálido; almacén panel azul
+    industrial; edificio oeste cálido; calle gris frío; cubiertas oscuras.
+  - **Contenedores:** rojo, azul, verde y óxido.
+  - **Cajas:** madera; **palés y pasarela:** madera clara.
+  - **Barriles:** acero y óxido; **ventiladores:** acero.
+  - **Coberturas y barreras:** hormigón; **obstáculos y franjas del catwalk:**
+    amarillo de peligro.
+  - **Estructura:** acero; vigas y remates oscuros.
+  - **Puertas:** verde; **ventanas:** azul acero; **rejas:** plata.
+- Las **rejas** mantienen `M_Reja_Malla` en plata.
+
+Menú: **`RATIX ▸ Mapas ▸ Colorear base (Distrito Cero)`**.
+
+### Paso 4 — textura
+
+- Las piezas modeladas en Sculpta (escaleras, rampas, contenedores, cajas,
+  barriles, ventiladores, palés, pasarela, coberturas, barreras, pilares y
+  marcos) reciben **UVs de caja** (2 m por repetición) guardadas en
+  `Maps/DistritoCero/Meshes/UV/` y usan las texturas del proyecto conservando su
+  color base.
+- Muros, suelos, cubiertas, vigas y remates ya tenían textura; se mantienen.
+- Las **rejas de alambre** siguen con material sólido plateado (el alambre no
+  necesita textura).
+- Sin cambios en luces, postprocesado, geometría ni colliders.
+
+Menú: **`RATIX ▸ Mapas ▸ Texturizar piezas (Distrito Cero)`**.
+
+### Paso 5 — materiales y shading
+
+- **Mate:** hormigón, asfalto, madera y barreras (metallic 0, smoothness 0,08–0,30).
+- **Brillo medio:** paneles pintados, puertas y ventanas (metallic 0,10–0,40,
+  smoothness 0,28–0,45).
+- **Refleja:** acero, contenedores y rejas (metallic 0,65–0,85, smoothness
+  0,45–0,60).
+- **Sondas de reflexión:** `Probe_Outdoor` (90 × 30 × 70 m) y
+  `Probe_Warehouse` (60 × 8 × 14 m), 128 px, box projection, refresco **bajo
+  demanda** (`ViaScripting`) al cambiar de horario; no se recalculan cada frame.
+- Sin cambios de color, geometría ni luces.
+
+Menú: **`RATIX ▸ Mapas ▸ Shading (Distrito Cero)`**.
+
+### Paso 6 — cielo atardecer / anochecer / amanecer
+
+- **Skybox propio** (`Skybox/RATIXSky`): degradado, disco y halo de sol, bruma de
+  horizonte y capa de nubes con proyección planar (sin costura en el cenit).
+- **Nubes 3D** modeladas con Sculpta y aplicando los pasos 1-4:
+  1. **Bloqueo:** volúmenes de puffs sobre la vertical del mapa.
+  2. **Modelo:** 3 mallas de nubes (`SM_Cloud_A/B/C`) de icósferas fundidas
+     (`remesh` + `subsurf` + `smooth`).
+  3. **Color:** shader `RATIX/Cloud` con degradado superior cálido / inferior frío
+     y luz de sol envolvente.
+  4. **Textura:** textura procedural de nubes (fBm periódico) usada en el skybox y
+     en las nubes 3D con muestreo triplanar.
+- **4 nubes** colocadas a 78–108 m, sin collider y sin proyectar sombra.
+- **Presets** que ajustan sol, luna, relleno, ambiente, niebla, cielo y nubes:
+  **Atardecer** (por defecto), **Anochecer** y **Amanecer**.
+
+Menú: **`RATIX ▸ Mapas ▸ Cielo ▸ Atardecer / Anochecer / Amanecer (Distrito Cero)`**.
+
+### Paso 7 — Sol y Luna por horario
+
+- Dos luces direccionales: **`Sun`** y **`Moon`**. El preset decide cuál ilumina,
+  su altura, color, intensidad y si proyecta sombra.
+- **Atardecer:** sol a 8° con luz cálida; luna apagada.
+- **Anochecer:** sol bajo el horizonte (apagado); luna llena a 45° con luz fría,
+  sombras suaves y campo de estrellas.
+- **Amanecer:** sol a 10° con luz rosada; luna poniente tenue y estrellas
+  residuales.
+- El skybox dibuja el **disco del sol o de la luna** según el horario, con fase,
+  cráteres, halo y estrellas procedurales.
+
+### Paso 8 — aire: niebla, humo, vapor, lluvia y rayos
+
+- **Niebla baja** (`GroundMist`): 130 partículas suaves sobre el mapa.
+- **Humo** en las chimeneas del almacén (`Smoke_VentA/B`).
+- **Vapor** en la tubería oeste y en el callejón (`Steam_PipeWest`, `Steam_Alley`).
+- **Polvo en suspensión** (`DustMotes`) que brilla dentro de los haces.
+- **Lluvia** opcional (`Rain`, 1.500 gotas) con menús **ON/OFF**.
+- **Rayos de luz** volumétricos (`RATIX/LightShaft`): 5 conos aditivos en la
+  claraboya y en las puertas sur/norte; se orientan con el sol o la luna y se
+  activan según el horario.
+- **Luminarias prácticas:** 7 lámparas con pantalla metálica y bombilla emisiva
+  (almacén, edificio oeste, patio, plaza y callejón).
+- **Postproceso global** (`PostFX`): Bloom, tonemapping ACES, contraste, saturación
+  y viñeta. El bloom se ajusta por horario.
+
+Menús:
+**`RATIX ▸ Mapas ▸ Aire ▸ Construir atmósfera (Distrito Cero)`**,
+**`Lluvia ON`** y **`Lluvia OFF`**.
+
+## Controles de prueba
+
+| Tecla | Acción |
+|---|---|
+| `WASD` | Mover |
+| Ratón | Mirar |
+| **Shift (mantener)** | Agacharse mientras se mantiene; al soltar se levanta |
+| `Espacio` | Saltar |
+| Clic | Disparar |
+| `Esc` | Pausa (continuar, calidad o salir al lobby) |
+
 ### Cómo se abre o se reconstruye
 
 - **`RATIX ▸ Mapas ▸ Abrir blockout (Distrito Cero)`**
@@ -159,8 +321,8 @@ El mapa está en el **carrusel Zombi** de *Crear sala* y en los *Ajustes* del ha
 con miniatura (`UI/MapThumbs/distrito_cero.png`) y nombre `value.distrito_cero`.
 El carrusel tiene una sola carta: al añadir mapas se añaden cartas.
 
-### Pendiente (pasos 3-8)
+### Pendiente
 
 - Revisión de layout en Play Mode y ajustes de recorridos.
-- Arte y materiales definitivos, props de ambiente, luz horneada y postprocesado.
-- Lógica del modo (infección, rondas) y NavMesh.
+- Horneado de luces y ajuste fino de la exposición por horario.
+- Lógica del modo (infección, rondas), NavMesh, audio y efectos de disparo.

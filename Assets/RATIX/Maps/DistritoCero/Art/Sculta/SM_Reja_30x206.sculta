@@ -1,0 +1,12 @@
+﻿T = 0.012
+T2 = 0.010
+F = 0.05
+L = 30
+H = 2.06
+NX = 150
+NZ = 10
+barsV = [box(T, T, H) | move(0, -L/2 + i*(L/NX), 0) for i in range(NX+1)]
+barsH = [box(T2, L, T2) | move(0, 0, -H/2 + i*(H/NZ)) for i in range(NZ+1)]
+frame = [box(F, F, H) | move(0, -L/2, 0), box(F, F, H) | move(0, L/2, 0), box(F, L, F) | move(0, 0, -H/2), box(F, L, F) | move(0, 0, H/2)]
+reja = barsV + barsH + frame
+reja = reja | rot(-90, 0, 0)

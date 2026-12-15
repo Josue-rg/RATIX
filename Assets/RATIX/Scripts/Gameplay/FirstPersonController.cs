@@ -164,7 +164,8 @@ namespace RATIX
         {
             bool grounded = controller.isGrounded;
 
-            if (crouchAction != null && crouchAction.WasPressedThisFrame()) crouching = !crouching;
+            // Agacharse solo mientras se mantiene pulsado (Shift), no es toggle.
+            if (crouchAction != null) crouching = crouchAction.IsPressed();
 
             float speed = crouching ? crouchSpeed : walkSpeed;
 

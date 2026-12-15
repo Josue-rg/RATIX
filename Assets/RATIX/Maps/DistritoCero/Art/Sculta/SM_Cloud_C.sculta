@@ -1,0 +1,10 @@
+﻿puffs = [
+  icosphere(1.30, 2) | move(-3.2, 0.00, 0.0),
+  icosphere(1.70, 2) | move(-1.1, 0.45, 0.2),
+  icosphere(1.80, 2) | move(1.2, 0.40, 0.0),
+  icosphere(1.35, 2) | move(3.4, 0.00, 0.1),
+  icosphere(0.95, 2) | move(4.4, -0.20, 0.0),
+  icosphere(1.25, 2) | move(0.0, 0.20, -0.7)
+]
+cloud = puffs | remesh(0.30) | subsurf(1) | smooth(45)
+cloud = cloud | scale(1.0, 0.55, 0.74) | rot(-90, 0, 0)

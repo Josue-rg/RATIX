@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Sky_RATIX
+  m_Shader: {fileID: 4800000, guid: 9312a879d68811a49827351ad058cd1e, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _CloudTex:
+        m_Texture: {fileID: 2800000, guid: b7df244406a889f408e3a684d0574186, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _CloudCoverage: 0.55
+    - _CloudOpacity: 0.85
+    - _CloudScale: 1
+    - _CloudSpeed: 0.002
+    - _HorizonGlow: 0.6
+    - _MoonDisk: 0
+    - _MoonGlow: 0
+    - _MoonPhase: 0.22
+    - _MoonSize: 0.042
+    - _StarIntensity: 0
+    - _SunDisk: 4
+    - _SunGlow: 1.6
+    m_Colors:
+    - _CloudColor: {r: 1, g: 0.55, b: 0.35, a: 1}
+    - _CloudShadow: {r: 0.32, g: 0.22, b: 0.32, a: 1}
+    - _GroundColor: {r: 0.1, g: 0.09, b: 0.12, a: 1}
+    - _HorizonColor: {r: 0.95, g: 0.45, b: 0.22, a: 1}
+    - _MoonColor: {r: 0.66, g: 0.74, b: 1, a: 1}
+    - _MoonDir: {r: 0.386081, g: 0.40673667, b: 0.8279534, a: 0}
+    - _StarColor: {r: 0.85, g: 0.9, b: 1, a: 1}
+    - _SunColor: {r: 1, g: 0.62, b: 0.28, a: 1}
+    - _SunDir: {r: -0.4185054, g: 0.1391731, b: -0.89748764, a: 0}
+    - _TopColor: {r: 0.1, g: 0.14, b: 0.3, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1
