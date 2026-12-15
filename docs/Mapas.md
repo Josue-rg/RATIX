@@ -317,9 +317,32 @@ Builders: `Assets/RATIX/Editor/RATIXDistritoCeroBuilder.cs` (geometría) y
 
 ### Acceso desde el lobby
 
-El mapa está en el **carrusel Zombi** de *Crear sala* y en los *Ajustes* del hall,
-con miniatura (`UI/MapThumbs/distrito_cero.png`) y nombre `value.distrito_cero`.
-El carrusel tiene una sola carta: al añadir mapas se añaden cartas.
+Hay **dos versiones** del mapa en el carrusel Zombi de *Crear sala* y en los
+*Ajustes* del hall:
+
+| Carta | Escena | Clave de nombre | Miniatura |
+|---|---|---|---|
+| Distrito Cero (atardecer) | `ZombieMap_01_DistritoCero` | `value.distrito_cero` | `UI/MapThumbs/distrito_cero.png` |
+| Distrito Cero · Día | `ZombieMap_02_DistritoCeroDia` | `value.distrito_cero_dia` | `UI/MapThumbs/distrito_cero_dia.png` |
+
+Cada panel tiene su `MapLauncher` con las escenas en el mismo orden que las cartas
+del carrusel.
+
+### Versión Día (más iluminada)
+
+Copia del mapa original sin cambios de layout, con iluminación diurna:
+
+- Sol alto (`52°`), luz cálida blanca (intensidad `2.1`) y relleno frío `0.8`.
+- Ambiente trilight más claro (`1.55`), niebla más ligera (`0.0016`) y azulada.
+- Cielo azul despejado con nubes blancas; luna y estrellas apagadas.
+- Perfil de postproceso, cielo, nubes, haces y niebla **propios** (`*_Dia`),
+  para no modificar el atardecer original. Solo queda activo el haz de la claraboya.
+- `MapDefinition`: `mapId = zombie_distrito_cero_dia`, `nameKey = value.distrito_cero_dia`,
+  `sceneName = ZombieMap_02_DistritoCeroDia`.
+
+Menú: **`RATIX ▸ Mapas ▸ Distrito Cero ▸ Crear o actualizar versión Día`**
+(regenera la escena, los materiales `_Dia`, la miniatura y las 2 cartas del Lobby;
+idempotente).
 
 ### Pendiente
 

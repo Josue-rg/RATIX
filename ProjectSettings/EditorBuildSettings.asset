@@ -11,5 +11,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/RATIX/Maps/DistritoCero/ZombieMap_01_DistritoCero.unity
     guid: 796daf3a7a9ab314aa0c7f815aa38506
+  - enabled: 1
+    path: Assets/RATIX/Maps/DistritoCero/ZombieMap_02_DistritoCeroDia.unity
+    guid: 1df6aba9652ab424b8190e7ab1b9b932
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

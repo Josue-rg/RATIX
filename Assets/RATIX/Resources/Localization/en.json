@@ -518,5 +518,6 @@
   "settings.account.link_button": "LINK ACCOUNT",
   "settings.account.link_hint_guest": "Sign in with an email account to link Google.",
   "settings.account.linking": "Opening Google...",
-  "settings.account.link_error": "Could not link the account. Try again."
+  "settings.account.link_error": "Could not link the account. Try again.",
+  "value.distrito_cero_dia": "District Zero · Day"
 }

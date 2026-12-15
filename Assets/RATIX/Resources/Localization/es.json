@@ -518,5 +518,6 @@
   "settings.account.link_button": "VINCULAR CUENTA",
   "settings.account.link_hint_guest": "Inicia sesión con una cuenta de correo para vincular Google.",
   "settings.account.linking": "Abriendo Google...",
-  "settings.account.link_error": "No se pudo vincular la cuenta. Inténtalo de nuevo."
+  "settings.account.link_error": "No se pudo vincular la cuenta. Inténtalo de nuevo.",
+  "value.distrito_cero_dia": "Distrito Cero · Día"
 }
